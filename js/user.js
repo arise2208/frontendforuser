@@ -208,6 +208,57 @@ function resetVerification() {
     });
 }
 
+function delinkCodechef() {
+  if (!confirm("Are you sure you want to delink your CodeChef account?")) {
+    return;
+  }
+
+  fetch(`${API_URL}/user/delink-codechef`, {
+    method: "POST",
+    credentials: "include"
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) {
+        return showMessage(data.error, "error");
+      }
+      showMessage("CodeChef account delinked successfully!", "success");
+      loadUserData();
+    })
+    .catch(() => {
+      showMessage("Failed to delink CodeChef account", "error");
+    });
+}
+
+
+function changePassword() {
+  const newPassword = document.getElementById("new-password-change").value;
+  const confirm = document.getElementById("confirm-password-change").value;
+
+  if (newPassword !== confirm || newPassword.length < 6) {
+    return showMessage("Invalid password", "error");
+  }
+
+  fetch(`${API_URL}/user/change-password`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ newPassword }) // ✅ IMPORTANT
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) {
+        return showMessage(data.error, "error");
+      }
+      showMessage("Password changed successfully!", "success");
+      loadUserData();
+    })
+    .catch(() => {
+      showMessage("Failed to change password", "error");
+    });
+}
+
+
 /* ================================
    Logout
 ================================ */
