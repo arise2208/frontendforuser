@@ -127,9 +127,10 @@ function showDashboard() {
 ================================ */
 function isValidPassword(password) {
   const regex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[A-Za-z\d^A-Za-z0-9]{8,13}$/;
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,13}$/;
   return regex.test(password);
 }
+
 
 /* ================================
    User Actions
