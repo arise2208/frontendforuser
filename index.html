@@ -21,24 +21,25 @@
         <ol>
           <li>Sign in with your Google account</li>
           <li>Enter your CodeChef username</li>
-          <li>We'll give you a unique verification code</li>
-          <li>Submit any solution on CodeChef with the code in your source</li>
+          <li>Get a unique verification code</li>
+          <li>Submit any CodeChef solution with the code</li>
           <li>Provide the submission ID</li>
           <li>Wait for admin approval</li>
-          <li>Set your password and you're done!</li>
+          <li>Set a strong password</li>
         </ol>
         <div class="warning-box">
           ⚠️ <strong>Important:</strong> One Google account can verify only one CodeChef username.
           One CodeChef account can only be owned by one person.
         </div>
       </div>
-      
+
       <div class="login-section">
-        <div id="g_id_onload"
-             data-client_id="615982224780-gdc62i9hs8vgtt8bn9pr8fp4q7rednhd.apps.googleusercontent.com"
-             data-callback="handleCredentialResponse">
+        <div
+          id="g_id_onload"
+          data-client_id="615982224780-gdc62i9hs8vgtt8bn9pr8fp4q7rednhd.apps.googleusercontent.com"
+          data-callback="handleCredentialResponse">
         </div>
-        <div class="g_id_signin" 
+        <div class="g_id_signin"
              data-type="standard"
              data-size="large"
              data-theme="outline"
@@ -52,7 +53,11 @@
     <!-- User Dashboard (after login) -->
     <div id="dashboard-page" class="page">
       <div class="user-info">
-        <p>Logged in as: <strong id="user-name"></strong> (<span id="user-email"></span>)</p>
+        <p>
+          Logged in as:
+          <strong id="user-name"></strong>
+          (<span id="user-email"></span>)
+        </p>
         <button onclick="logout()" class="btn-secondary">Logout</button>
       </div>
 
@@ -60,8 +65,10 @@
       <div id="status-none" class="status-section">
         <h2>Step 1: Enter Your CodeChef Username</h2>
         <div class="form-group">
-          <input type="text" id="codechef-username" placeholder="Your CodeChef username" />
-          <button onclick="submitCodechefUsername()" class="btn-primary">Submit Username</button>
+          <input type="text" id="codechef-username" placeholder="Your CodeChef username">
+          <button onclick="submitCodechefUsername()" class="btn-primary">
+            Submit Username
+          </button>
         </div>
       </div>
 
@@ -76,71 +83,104 @@
             <button onclick="copyVerificationCode()" class="btn-copy">📋 Copy</button>
           </div>
         </div>
-        
+
         <div class="instructions">
           <h3>Instructions:</h3>
           <ol>
             <li>Go to <a href="https://www.codechef.com/practice" target="_blank">CodeChef Practice</a></li>
-            <li>Choose any problem and write a solution</li>
-            <li>Add this verification code as a comment at the top of your source code</li>
-            <li>Submit your solution</li>
-            <li>Copy the submission ID and paste it below</li>
+            <li>Choose any problem</li>
+            <li>Add the verification code as a comment</li>
+            <li>Submit the solution</li>
+            <li>Copy the submission ID</li>
           </ol>
         </div>
 
         <div class="form-group">
-          <input type="text" id="submission-id" placeholder="Paste submission ID here" />
-          <button onclick="submitSolutionId()" class="btn-primary">Submit for Verification</button>
+          <input type="text" id="submission-id" placeholder="Paste submission ID here">
+          <button onclick="submitSolutionId()" class="btn-primary">
+            Submit for Verification
+          </button>
         </div>
       </div>
 
-      <!-- Status: PENDING (waiting for admin) -->
+      <!-- Status: PENDING -->
       <div id="status-pending" class="status-section">
         <h2>⏳ Verification Pending</h2>
         <div class="info-box">
-          <p>Your submission is under review by our admin team.</p>
+          <p>Your submission is under review.</p>
           <p><strong>CodeChef Username:</strong> <span id="pending-codechef"></span></p>
           <p><strong>Submission ID:</strong> <span id="pending-submission"></span></p>
         </div>
-        <button onclick="refreshStatus()" class="btn-secondary">🔄 Refresh Status</button>
+        <button onclick="refreshStatus()" class="btn-secondary">
+          🔄 Refresh Status
+        </button>
       </div>
 
       <!-- Status: VERIFIED -->
       <div id="status-verified" class="status-section">
         <h2>✅ Account Verified!</h2>
         <div class="success-box">
-          <p>Congratulations! Your CodeChef account has been verified.</p>
+          <p>Your CodeChef account has been verified.</p>
           <p><strong>CodeChef Username:</strong> <span id="verified-codechef"></span></p>
         </div>
-        
+
+        <!-- Set Password -->
         <div id="password-form">
           <h3>Set Your Password</h3>
+
+          <p class="password-hint">
+            Password must be <strong>8–13 characters</strong> and include:
+            <br>• 1 uppercase letter
+            <br>• 1 lowercase letter
+            <br>• 1 number
+            <br>• 1 special character
+          </p>
+
           <div class="form-group">
-            <input type="password" id="new-password" placeholder="Enter password (min 6 chars)" />
-            <input type="password" id="confirm-password" placeholder="Confirm password" />
-            <button onclick="setPassword()" class="btn-primary">Set Password</button>
+            <input
+              type="password"
+              id="new-password"
+              placeholder="Password (8–13 chars, Aa1@)">
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm password">
+            <button onclick="setPassword()" class="btn-primary">
+              Set Password
+            </button>
           </div>
         </div>
 
-        <div id="password-already-set" style="display: none;">
+        <!-- Password Already Set -->
+        <div id="password-already-set" style="display:none;">
           <div class="success-box">
-            <p>✅ Password already set! Your account is fully active.</p>
+            <p>✅ Password already set. Your account is fully active.</p>
           </div>
-          
+
           <h3 style="margin-top: 30px;">Manage Your Account</h3>
-          <div style="margin-top: 15px;">
-            <h4>Change Password</h4>
-            <div class="form-group">
-              <input type="password" id="new-password-change" placeholder="Enter new password (min 6 chars)" />
-              <input type="password" id="confirm-password-change" placeholder="Confirm new password" />
-              <button onclick="changePassword()" class="btn-primary">Change Password</button>
-            </div>
+
+          <div class="form-group">
+            <input
+              type="password"
+              id="new-password-change"
+              placeholder="New password (8–13 chars, Aa1@)">
+            <input
+              type="password"
+              id="confirm-password-change"
+              placeholder="Confirm new password">
+            <button onclick="changePassword()" class="btn-primary">
+              Change Password
+            </button>
           </div>
-          
+
           <div style="margin-top: 20px;">
             <h4>Delink CodeChef Account</h4>
-            <p style="color: #666; margin-bottom: 10px;">If you want to link a different CodeChef account, delink the current one first.</p>
-            <button onclick="delinkCodechef()" class="btn-danger">🔗 Delink CodeChef Account</button>
+            <p style="color:#666; margin-bottom:10px;">
+              Delink your CodeChef account if you want to verify a different one.
+            </p>
+            <button onclick="delinkCodechef()" class="btn-danger">
+              🔗 Delink CodeChef Account
+            </button>
           </div>
         </div>
       </div>
@@ -149,25 +189,23 @@
       <div id="status-rejected" class="status-section">
         <h2>❌ Verification Rejected</h2>
         <div class="error-box">
-          <p>Your verification request was rejected. This could be because:</p>
+          <p>Your verification request was rejected.</p>
           <ul>
-            <li>The verification code was not found in your submission</li>
-            <li>The submission username doesn't match your claimed username</li>
-            <li>The CodeChef account is already verified by another user</li>
+            <li>Verification code missing</li>
+            <li>Submission mismatch</li>
+            <li>CodeChef account already verified</li>
           </ul>
-          <p>Please contact support if you believe this is an error.</p>
         </div>
-        
-        <div style="margin-top: 30px;">
-          <h3>Want to try again?</h3>
-          <p style="color: #666; margin-bottom: 15px;">You can appeal this decision and try again with a different CodeChef username or verify that you've fixed the issues.</p>
-          <button onclick="resetVerification()" class="btn-primary">🔄 Try Again with Different ID</button>
-        </div>
+
+        <button onclick="resetVerification()" class="btn-primary">
+          🔄 Try Again with Different ID
+        </button>
       </div>
     </div>
 
     <div id="message" class="message"></div>
   </div>
+
   <script src="config.js"></script>
   <script src="js/user.js"></script>
 </body>

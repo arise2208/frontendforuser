@@ -123,6 +123,15 @@ function showDashboard() {
 }
 
 /* ================================
+   Password Validation (STRICT)
+================================ */
+function isValidPassword(password) {
+  const regex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[A-Za-z\d^A-Za-z0-9]{8,13}$/;
+  return regex.test(password);
+}
+
+/* ================================
    User Actions
 ================================ */
 function submitCodechefUsername() {
@@ -161,12 +170,22 @@ function submitSolutionId() {
     });
 }
 
+/* ================================
+   Password Actions (UPDATED)
+================================ */
 function setPassword() {
   const password = document.getElementById("new-password").value;
   const confirm = document.getElementById("confirm-password").value;
 
-  if (password !== confirm || password.length < 6) {
-    return showMessage("Invalid password", "error");
+  if (password !== confirm) {
+    return showMessage("Passwords do not match", "error");
+  }
+
+  if (!isValidPassword(password)) {
+    return showMessage(
+      "Password must be 8–13 chars with uppercase, lowercase, number & special character",
+      "error"
+    );
   }
 
   fetch(`${API_URL}/user/set-password`, {
@@ -183,8 +202,37 @@ function setPassword() {
     });
 }
 
+function changePassword() {
+  const newPassword = document.getElementById("new-password-change").value;
+  const confirm = document.getElementById("confirm-password-change").value;
+
+  if (newPassword !== confirm) {
+    return showMessage("Passwords do not match", "error");
+  }
+
+  if (!isValidPassword(newPassword)) {
+    return showMessage(
+      "Password must be 8–13 chars with uppercase, lowercase, number & special character",
+      "error"
+    );
+  }
+
+  fetch(`${API_URL}/user/change-password`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ newPassword })
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) return showMessage(data.error, "error");
+      showMessage("Password changed successfully!", "success");
+      loadUserData();
+    });
+}
+
 /* ================================
-   🔄 FIXED MISSING FUNCTIONS
+   Other Actions
 ================================ */
 function refreshStatus() {
   loadUserData();
@@ -197,21 +245,14 @@ function resetVerification() {
   })
     .then(res => res.json())
     .then(data => {
-      if (data.error) {
-        return showMessage(data.error, "error");
-      }
+      if (data.error) return showMessage(data.error, "error");
       showMessage("Verification reset successfully!", "success");
       loadUserData();
-    })
-    .catch(() => {
-      showMessage("Failed to reset verification", "error");
     });
 }
 
 function delinkCodechef() {
-  if (!confirm("Are you sure you want to delink your CodeChef account?")) {
-    return;
-  }
+  if (!confirm("Are you sure you want to delink your CodeChef account?")) return;
 
   fetch(`${API_URL}/user/delink-codechef`, {
     method: "POST",
@@ -219,45 +260,11 @@ function delinkCodechef() {
   })
     .then(res => res.json())
     .then(data => {
-      if (data.error) {
-        return showMessage(data.error, "error");
-      }
+      if (data.error) return showMessage(data.error, "error");
       showMessage("CodeChef account delinked successfully!", "success");
       loadUserData();
-    })
-    .catch(() => {
-      showMessage("Failed to delink CodeChef account", "error");
     });
 }
-
-
-function changePassword() {
-  const newPassword = document.getElementById("new-password-change").value;
-  const confirm = document.getElementById("confirm-password-change").value;
-
-  if (newPassword !== confirm || newPassword.length < 6) {
-    return showMessage("Invalid password", "error");
-  }
-
-  fetch(`${API_URL}/user/change-password`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ newPassword }) // ✅ IMPORTANT
-  })
-    .then(res => res.json())
-    .then(data => {
-      if (data.error) {
-        return showMessage(data.error, "error");
-      }
-      showMessage("Password changed successfully!", "success");
-      loadUserData();
-    })
-    .catch(() => {
-      showMessage("Failed to change password", "error");
-    });
-}
-
 
 /* ================================
    Logout
